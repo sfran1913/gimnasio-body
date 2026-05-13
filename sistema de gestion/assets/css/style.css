@@ -1,0 +1,118 @@
+/* --- 1. VARIABLES GLOBALES (El "ADN" de tu tema) --- */
+:root {
+    --bg-main: #f4f7f6;         /* Fondo suave para no cansar la vista */
+    --bg-sidebar: #1e293b;      /* Azul marino profundo (profesional) */
+    --text-sidebar: #cbd5e1;
+    --accent-color: #3b82f6;    /* Azul brillante para botones/links */
+    --success-color: #10b981;   /* Verde para ventas y éxitos */
+    --white: #ffffff;
+    --text-dark: #334155;
+    --border-color: #e2e8f0;
+    --sidebar-width: 260px;
+}
+
+/* --- 2. RESET Y ESTRUCTURA BÁSICA --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    display: flex; /* Para alinear sidebar y contenido */
+    min-height: 100vh;
+}
+
+/* --- 3. EL CONTENEDOR MAESTRO (Layout) --- */
+
+/* Sidebar Lateral */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-sidebar);
+    color: var(--text-sidebar);
+    position: fixed;
+    height: 100%;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 10px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: var(--text-sidebar);
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover {
+    background-color: var(--accent-color);
+    color: var(--white);
+}
+
+/* Área de Contenido Principal */
+.main-content {
+    margin-left: var(--sidebar-width); /* Deja espacio para la sidebar */
+    width: calc(100% - var(--sidebar-width));
+    padding: 30px;
+}
+
+/* --- 4. COMPONENTES DEL SISTEMA (Tablas y Cards) --- */
+
+/* Contenedores de las vistas */
+.card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+/* Tablas de Ventas/Productos */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th {
+    background-color: #f8fafc;
+    text-align: left;
+    padding: 12px;
+    border-bottom: 2px solid var(--border-color);
+    color: #64748b;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Botones de Acción */
+.btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-primary { background: var(--accent-color); color: white; }
+.btn-success { background: var(--success-color); color: white; }
+
+.btn:hover { opacity: 0.9; transform: translateY(-1px); }
